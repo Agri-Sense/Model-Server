@@ -26,7 +26,10 @@ async def pred(n:float,p:float,k:float, temp:float, hum:float, ph:float, rain:fl
     result = get_crop_prediction([n,p,k, temp, hum, ph, rain])
     if isinstance(result, dict) and "error" in result:
         return result
-    return {"recommended_crop": result}
+    return {
+        "recommended_crop": result[0] if result else None,
+        "recommendations": result
+    }
 
 @app.post("/disease/")
 async def disease(file: UploadFile):

@@ -2,6 +2,7 @@ import numpy as np
 import os
 import pickle
 from tensorflow import keras
+from PIL import Image
 
 MODEL_PATH = os.environ.get('DISEASE_MODEL_PATH', os.path.join(os.path.dirname(__file__), '..', 'disease_models', 'dis_classify.h5'))
 LABEL_PATH = os.environ.get('DISEASE_LABEL_PATH', os.path.join(os.path.dirname(__file__), '..', 'disease_models', 'plant_disease_label_transform.pkl'))
@@ -28,6 +29,13 @@ except Exception as e:
 def get_disease_prediction(image):
     if model is None:
         return {"error": "Model not loaded"}
+    
+    # The model was trained with 128x128 images
+    # Resize if needed
+    if image.shape[0] != 128 or image.shape[1] != 128:
+        img = Image.fromarray(image)
+        img = img.resize((128, 128))
+        image = np.array(img)
     
     np_image = np.array(image, dtype=np.float32) / 255.0
     np_image = np.expand_dims(np_image, 0)
