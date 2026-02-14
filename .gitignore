@@ -1,0 +1,4 @@
+env
+__pycache__
+core/__pycache__
+disease_model/dis_classify.pkl
